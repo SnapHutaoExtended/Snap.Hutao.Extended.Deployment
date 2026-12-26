@@ -1,0 +1,29 @@
+name = "hutao-example-routes"
+main = "legacy.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "https://hutao.example.org/docs", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/docs/*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/statements/latest.html*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/_assets/git/Snap.Metadata.git/*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/static/*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/git-repository/all*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/_next/static/*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/extended-logo.png*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/github-mark.svg*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/favicon.ico*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/img/GachaLog.png*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/img/SpiralAbyss.png*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/css/style.css*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/_assets/*", zone_name = "example.org" },
+  { pattern = "https://hutao.example.org/patch/hutao*", zone_name = "example.org" },
+]
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "hutao-example-assets"
+
+[observability]
+enabled = false

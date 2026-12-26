@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
   cloud:
-    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.4}
+    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.6}
     pull_policy: never
     build:
       context: ./build/cloud
@@ -52,12 +52,12 @@ services:
       App__RedisAddress: redis:6379
       App__WebPortal__DataProtectionKeyPath: /data/web-keys
       App__GachaWebExport__Enabled: "true"
-      App__MetadataSnapshotDirectory: /app/assets/metadata
+      App__MetadataSnapshotDirectory: /app/data/metadata
       App__WebPortal__TrustedProxies__0: "${HUTAO_TRUSTED_PROXY:-127.0.0.1}"
       TZ: Asia/Shanghai
     volumes:
       - ./data/web-keys:/data/web-keys
-      - ./assets:/app/assets:ro
+      - ./data/metadata:/app/data/metadata:ro
     ports:
       - "127.0.0.1:18080:8080"
     depends_on:
@@ -68,7 +68,7 @@ services:
     restart: unless-stopped
 
   api:
-    image: ${HUTAO_API_IMAGE:-hutao-api:2.1.1}
+    image: ${HUTAO_API_IMAGE:-hutao-api:2.1.5}
     pull_policy: never
     build:
       context: ./build/api
@@ -79,13 +79,9 @@ services:
     environment:
       ASPNETCORE_URLS: http://+:8080
       App__JwtIssuer: hutao.example.org
-      App__AssetPath: /app/assets
-      App__MetadataGitDirectory: /app/metadata.git
+      App__StaticOrigin: https://static-hutao.example.org
       App__ForwardedProxyAddress: "${HUTAO_TRUSTED_PROXY:-127.0.0.1}"
       TZ: Asia/Shanghai
-    volumes:
-      - ./assets:/app/assets:ro
-      - ./metadata.git:/app/metadata.git:ro
     ports:
       - "127.0.0.1:18081:8080"
     depends_on:

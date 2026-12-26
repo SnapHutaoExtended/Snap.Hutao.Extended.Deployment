@@ -38,3 +38,5 @@ docker compose -f compose.example.yaml config --quiet
 3. 根据 Compose 中的只读挂载准备资源，给需要持久化的目录授予对应容器用户的权限。镜像策略为 `never`，需要提前准备基础服务镜像，并构建或导入应用镜像。可以通过 `HUTAO_CLOUD_IMAGE` 和 `HUTAO_API_IMAGE` 覆盖示例标签。
 4. 示例 Nginx 配置应包含在 `http` 块中。提供自己的 TLS 证书链和私钥。后端只绑定本机回环地址。将 `HUTAO_TRUSTED_PROXY` 设置为后端实际看到的反向代理地址，避免信任任意客户端传入的转发头。
 5. 通过 `docker compose config --quiet` 和 `nginx -t` 验证本地配置，再启动服务。本地配置、密钥、构建目录和卷数据都不要提交到 Git。
+
+[静态资源与下载清单](cdn/README.md)包含 CDN 路由与发布工具的用法。

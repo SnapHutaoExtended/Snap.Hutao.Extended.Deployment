@@ -83,7 +83,7 @@
                                TextTrimming="CharacterEllipsis"/>
 
                     <!-- 发布者信息 -->
-                    <TextBlock Text="SnapHutaoExtended · hutao.dakang233.com"
+                    <TextBlock Text="SnapHutaoExtended · static-hutao.dakang233.com"
                                Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
                                FontSize="12"/>
 

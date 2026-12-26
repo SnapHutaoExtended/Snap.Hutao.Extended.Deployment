@@ -5,6 +5,7 @@ using System.Xml;
 using System.Xml.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Snap.Hutao.Extended.Net;
 using Snap.Hutao.Remastered.Deployment.Models;
 
 namespace Snap.Hutao.Remastered.Deployment.Services
@@ -15,7 +16,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
     public class ApiService
     {
         private readonly HttpClient _httpClient;
-        private static readonly Uri Descriptor = new("https://hutao.dakang233.com/_assets/Snap.Hutao.Extended.appinstaller");
+        private static readonly Uri Descriptor = new("https://static-hutao.dakang233.com/_assets/Snap.Hutao.Extended.appinstaller");
 
         /// <summary>
         /// 构造函数
@@ -56,10 +57,14 @@ namespace Snap.Hutao.Remastered.Deployment.Services
             XElement document = XElement.Load(reader);
             XNamespace ns = document.Name.Namespace;
             XElement? package = document.Element(ns + "MainPackage");
-            if (package?.Attribute("Name")?.Value != InstallationService.PackageName
+            if (document.Name != ns + "AppInstaller"
+                || document.Attribute("Uri")?.Value != Descriptor.AbsoluteUri
+                || document.Elements(ns + "MainPackage").Take(2).Count() != 1
+                || package?.Attribute("Name")?.Value != InstallationService.PackageName
                 || package.Attribute("Publisher")?.Value != InstallationService.Publisher
                 || package.Attribute("ProcessorArchitecture")?.Value != "x64"
                 || !Version.TryParse(package.Attribute("Version")?.Value, out Version? version)
+                || document.Attribute("Version")?.Value != version.ToString()
                 || GetAssetUri(package.Attribute("Uri")?.Value, ".msix") is not Uri download)
             {
                 return null;
@@ -99,6 +104,8 @@ namespace Snap.Hutao.Remastered.Deployment.Services
                 || uri.Scheme != Uri.UriSchemeHttps
                 || uri.Authority != Descriptor.Authority
                 || uri.UserInfo.Length != 0
+                || uri.Query.Length != 0
+                || uri.Fragment.Length != 0
                 || !uri.AbsolutePath.StartsWith("/_assets/", StringComparison.Ordinal)
                 || !uri.AbsolutePath.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
             {
@@ -130,33 +137,22 @@ namespace Snap.Hutao.Remastered.Deployment.Services
         {
             try
             {
-                using (var response = await _httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken))
+                Uri? asset = GetAssetUri(url, ".msix") ?? GetAssetUri(url, ".appx");
+                if (asset is null)
                 {
-                    response.EnsureSuccessStatusCode();
-
-                    long? totalBytes = response.Content.Headers.ContentLength;
-                    long downloadedBytes = 0;
-
-                    using (var contentStream = await response.Content.ReadAsStreamAsync(cancellationToken))
-                    using (var fileStream = new System.IO.FileStream(destinationPath, System.IO.FileMode.Create, System.IO.FileAccess.Write))
-                    {
-                        var buffer = new byte[81920];
-                        int bytesRead;
-
-                        while ((bytesRead = await contentStream.ReadAsync(buffer, 0, buffer.Length, cancellationToken)) > 0)
-                        {
-                            await fileStream.WriteAsync(buffer, 0, bytesRead, cancellationToken);
-                            downloadedBytes += bytesRead;
-
-                            progressCallback?.Invoke(downloadedBytes, totalBytes ?? 0);
-                            
-                            // 检查是否取消
-                            cancellationToken.ThrowIfCancellationRequested();
-                        }
-                    }
-
-                    return true;
+                    return false;
                 }
+
+                await using var output = new System.IO.FileStream(
+                    destinationPath, System.IO.FileMode.Create, System.IO.FileAccess.Write,
+                    System.IO.FileShare.None, 81920, useAsync: true);
+                IProgress<(long Bytes, long Total)>? progress = progressCallback is null
+                    ? null
+                    : new Progress<(long Bytes, long Total)>(p => progressCallback(p.Bytes, p.Total));
+                return await ResumableDownload.CopyAsync(
+                    _httpClient, () => new HttpRequestMessage(HttpMethod.Get, asset), output,
+                    (_, downloaded, total) => progress?.Report((downloaded, total)),
+                    null, cancellationToken);
             }
             catch (OperationCanceledException)
             {
