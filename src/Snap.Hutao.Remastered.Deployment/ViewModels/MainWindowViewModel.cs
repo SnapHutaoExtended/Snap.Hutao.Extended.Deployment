@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Snap.Hutao.Remastered.Deployment.Models;
 using Snap.Hutao.Remastered.Deployment.Services;
 using System;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -41,6 +42,10 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
 
             InitializeAsync();
         }
+
+        public string DeploymentVersionText { get; } = Assembly.GetEntryAssembly()?.GetName().Version is Version version
+            ? $"Snap.Furina.Deployment {version.ToString(3)}"
+            : "Snap.Furina.Deployment";
 
         /// <summary>
         /// 本地版本

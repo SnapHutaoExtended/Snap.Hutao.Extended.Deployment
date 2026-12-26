@@ -204,7 +204,7 @@
                 BorderThickness="0,1,0,0"
                 Padding="16,6"
                 Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
-            <TextBlock Text="Snap.Furina.Deployment 1.0.0"
+            <TextBlock Text="{Binding DeploymentVersionText}"
                        Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
                        FontSize="11"/>
         </Border>

@@ -3,7 +3,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>Snap.Furina.Deployment</AssemblyName>
     <Product>Snap.Furina</Product>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
     <Nullable>enable</Nullable>
