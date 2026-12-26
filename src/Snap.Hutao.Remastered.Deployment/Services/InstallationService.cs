@@ -24,8 +24,8 @@ namespace Snap.Hutao.Remastered.Deployment.Services
         /// <summary>
         /// 获取已安装的版本
         /// </summary>
-        /// <returns>已安装的版本字符串，如果未安装返回"未安装"</returns>
-        public async Task<string> GetInstalledVersionAsync()
+        /// <returns>已安装的版本字符串，未安装时返回 null。</returns>
+        public async Task<string?> GetInstalledVersionAsync()
         {
             try
             {
@@ -68,13 +68,13 @@ namespace Snap.Hutao.Remastered.Deployment.Services
                         }
                     }
 
-                    return "未安装";
+                    return null;
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"检查安装状态失败: {ex.Message}");
-                return "未安装";
+                return null;
             }
         }
 
@@ -91,7 +91,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
                 CreateNoWindow = true
             };
 
-            using Process process = Process.Start(startInfo) ?? throw new InvalidOperationException("无法检查 Microsoft Visual C++ 框架。");
+            using Process process = Process.Start(startInfo) ?? throw new InvalidOperationException(InstallerText.FrameworkCheckFailed);
             Task<string> outputTask = process.StandardOutput.ReadToEndAsync();
             Task<string> errorTask = process.StandardError.ReadToEndAsync();
             await process.WaitForExitAsync();
@@ -121,7 +121,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
                     || identity.Attribute("Publisher")?.Value != Publisher
                     || identity.Attribute("ProcessorArchitecture")?.Value != "x64")
                 {
-                    throw new InvalidDataException("安装包身份或签发者不匹配。");
+                    throw new InvalidDataException(InstallerText.IdentityMismatch);
                 }
 
                 if (frameworkPath is not null)
@@ -221,7 +221,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
                 || !Version.TryParse(identity.Attribute("Version")?.Value, out Version? actualVersion)
                 || actualVersion != version || actualVersion < MinimumFrameworkVersion)
             {
-                throw new InvalidDataException("Microsoft Visual C++ 框架包的身份或版本不匹配。");
+                throw new InvalidDataException(InstallerText.FrameworkMismatch);
             }
         }
 
@@ -229,7 +229,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
         {
             using ZipArchive archive = ZipFile.OpenRead(packagePath);
             using Stream manifest = archive.GetEntry("AppxManifest.xml")?.Open()
-                ?? throw new InvalidDataException("安装包缺少 AppxManifest.xml。");
+                ?? throw new InvalidDataException(InstallerText.ManifestMissing);
             using XmlReader reader = XmlReader.Create(manifest, new XmlReaderSettings
             {
                 DtdProcessing = DtdProcessing.Prohibit,

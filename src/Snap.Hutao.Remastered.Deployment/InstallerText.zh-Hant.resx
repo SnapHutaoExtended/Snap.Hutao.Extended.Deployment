@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>胡桃延續版</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>胡桃延續版安裝程式</value>
+  </data>
+  <data name="LocalLabel" xml:space="preserve">
+    <value>本機版本</value>
+  </data>
+  <data name="LatestLabel" xml:space="preserve">
+    <value>最新版本</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>正在檢查…</value>
+  </data>
+  <data name="Fetching" xml:space="preserve">
+    <value>正在取得…</value>
+  </data>
+  <data name="Preparing" xml:space="preserve">
+    <value>正在初始化…</value>
+  </data>
+  <data name="Downloading" xml:space="preserve">
+    <value>正在下載…</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="CheckingInstallation" xml:space="preserve">
+    <value>正在檢查安裝狀態…</value>
+  </data>
+  <data name="InitFailed" xml:space="preserve">
+    <value>初始化失敗。{0}</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>未安裝</value>
+  </data>
+  <data name="TrustPrompt" xml:space="preserve">
+    <value>安裝需要為此電腦的所有使用者信任 Dakang233 Root CA。</value>
+  </data>
+  <data name="TrustAndInstall" xml:space="preserve">
+    <value>信任憑證並安裝</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>無法取得</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>已安裝最新版本</value>
+  </data>
+  <data name="Launch" xml:space="preserve">
+    <value>啟動應用程式</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>有可用更新</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備安裝</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>安裝</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>檢查失敗。{0}</value>
+  </data>
+  <data name="TrustFailed" xml:space="preserve">
+    <value>安裝憑證失敗。{0}</value>
+  </data>
+  <data name="TrustAndRetry" xml:space="preserve">
+    <value>信任憑證並重試</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>正在檢查更新…</value>
+  </data>
+  <data name="CheckingAction" xml:space="preserve">
+    <value>檢查中…</value>
+  </data>
+  <data name="VersionFound" xml:space="preserve">
+    <value>找到新版本 {0}</value>
+  </data>
+  <data name="NoUpdateInfo" xml:space="preserve">
+    <value>檢查更新失敗</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>檢查更新失敗。{0}</value>
+  </data>
+  <data name="InstallingAction" xml:space="preserve">
+    <value>安裝中…</value>
+  </data>
+  <data name="FetchingVersion" xml:space="preserve">
+    <value>正在取得版本資訊…</value>
+  </data>
+  <data name="MissingVersion" xml:space="preserve">
+    <value>無法取得版本資訊</value>
+  </data>
+  <data name="DownloadingFramework" xml:space="preserve">
+    <value>正在下載 Microsoft Visual C++ 架構…</value>
+  </data>
+  <data name="DownloadingDependency" xml:space="preserve">
+    <value>正在下載相依套件…</value>
+  </data>
+  <data name="FrameworkDownloadFailed" xml:space="preserve">
+    <value>無法下載 Microsoft Visual C++ 架構。</value>
+  </data>
+  <data name="DownloadingPackage" xml:space="preserve">
+    <value>正在下載安裝套件…</value>
+  </data>
+  <data name="DownloadCancelled" xml:space="preserve">
+    <value>下載已取消</value>
+  </data>
+  <data name="DownloadFailed" xml:space="preserve">
+    <value>下載失敗</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>正在安裝…</value>
+  </data>
+  <data name="InstallFailed" xml:space="preserve">
+    <value>安裝失敗</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>安裝完成</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>操作已取消</value>
+  </data>
+  <data name="InstallError" xml:space="preserve">
+    <value>安裝失敗。{0}</value>
+  </data>
+  <data name="Launching" xml:space="preserve">
+    <value>正在啟動應用程式…</value>
+  </data>
+  <data name="LaunchingAction" xml:space="preserve">
+    <value>啟動中…</value>
+  </data>
+  <data name="Launched" xml:space="preserve">
+    <value>應用程式已啟動</value>
+  </data>
+  <data name="LaunchFailed" xml:space="preserve">
+    <value>啟動應用程式失敗</value>
+  </data>
+  <data name="LaunchError" xml:space="preserve">
+    <value>啟動失敗。{0}</value>
+  </data>
+  <data name="Cancelling" xml:space="preserve">
+    <value>正在取消…</value>
+  </data>
+  <data name="AutoUpdate" xml:space="preserve">
+    <value>已啟動自動更新…</value>
+  </data>
+  <data name="AutoUpdating" xml:space="preserve">
+    <value>找到新版本，開始自動更新…</value>
+  </data>
+  <data name="AutoInstalling" xml:space="preserve">
+    <value>未安裝應用程式，開始自動安裝…</value>
+  </data>
+  <data name="NoUpdates" xml:space="preserve">
+    <value>已是最新版本，無需更新</value>
+  </data>
+  <data name="AutoUpdateError" xml:space="preserve">
+    <value>自動更新失敗。{0}</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>無法確認 Dakang233 Root CA 程式碼簽署鏈已安裝。</value>
+  </data>
+  <data name="CertificateMissing" xml:space="preserve">
+    <value>安裝程式缺少程式碼簽署憑證。</value>
+  </data>
+  <data name="FingerprintMismatch" xml:space="preserve">
+    <value>安裝程式中的憑證指紋驗證失敗。</value>
+  </data>
+  <data name="FrameworkCheckFailed" xml:space="preserve">
+    <value>無法檢查 Microsoft Visual C++ 架構。</value>
+  </data>
+  <data name="IdentityMismatch" xml:space="preserve">
+    <value>安裝套件身分或發行者不符。</value>
+  </data>
+  <data name="FrameworkMismatch" xml:space="preserve">
+    <value>Microsoft Visual C++ 架構套件身分或版本不符。</value>
+  </data>
+  <data name="ManifestMissing" xml:space="preserve">
+    <value>安裝套件缺少 AppxManifest.xml。</value>
+  </data>
+</root>

@@ -19,14 +19,14 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
         private bool _isUpdating = false;
         private bool _isInstalled = false;
         private bool _isDownloaded = false;
-        private string _localVersion = "正在检查...";
-        private string _latestVersion = "正在获取...";
-        private string _status = "正在初始化...";
+        private string _localVersion = InstallerText.Checking;
+        private string _latestVersion = InstallerText.Fetching;
+        private string _status = InstallerText.Preparing;
         private bool _showProgressArea = false;
-        private string _progressTitle = "正在下载...";
+        private string _progressTitle = InstallerText.Downloading;
         private string _progressText = "0%";
         private double _progressValue = 0;
-        private string _actionButtonText = "检查更新";
+        private string _actionButtonText = InstallerText.CheckUpdates;
         private bool _isActionButtonEnabled = false;
         private bool _showCancelButton = false;
         private CancellationTokenSource? _downloadCancellationTokenSource;
@@ -43,9 +43,16 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
             InitializeAsync();
         }
 
+        public string WindowTitle => InstallerText.WindowTitle;
+        public string AppName => InstallerText.AppName;
+        public string LocalLabel => InstallerText.LocalLabel;
+        public string LatestLabel => InstallerText.LatestLabel;
+        public string StatusLabel => InstallerText.StatusLabel;
+        public string CancelLabel => InstallerText.Cancel;
+
         public string DeploymentVersionText { get; } = Assembly.GetEntryAssembly()?.GetName().Version is Version version
-            ? $"Snap.Hutao.Extended.Deployment {version.ToString(3)}"
-            : "Snap.Hutao.Extended.Deployment";
+            ? $"{InstallerText.WindowTitle} {version.ToString(3)}"
+            : InstallerText.WindowTitle;
 
         /// <summary>
         /// 本地版本
@@ -154,12 +161,12 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
         {
             try
             {
-                Status = "正在检查安装状态...";
+                Status = InstallerText.CheckingInstallation;
                 await CheckInstallationStatusAsync();
             }
             catch (Exception ex)
             {
-                Status = $"初始化失败: {ex.Message}";
+                Status = string.Format(InstallerText.InitFailed, ex.Message);
             }
         }
 
@@ -170,12 +177,13 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
         {
             try
             {
-                LocalVersion = await _installationService.GetInstalledVersionAsync();
-                _isInstalled = LocalVersion != "未安装";
+                string? installedVersion = await _installationService.GetInstalledVersionAsync();
+                _isInstalled = installedVersion is not null;
+                LocalVersion = installedVersion ?? InstallerText.NotInstalled;
                 if (!_certificateService.IsCertificateInstalled())
                 {
-                    Status = "安装需要在此电脑上信任 Dakang233 Root CA";
-                    ActionButtonText = "信任证书并安装";
+                    Status = InstallerText.TrustPrompt;
+                    ActionButtonText = InstallerText.TrustAndInstall;
                     IsActionButtonEnabled = true;
                     return;
                 }
@@ -187,34 +195,34 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
                 }
                 else
                 {
-                    LatestVersion = "获取失败";
+                    LatestVersion = InstallerText.Unavailable;
                 }
 
                 if (_isInstalled)
                 {
                     if (VersionHelper.AreVersionsEqual(LocalVersion, LatestVersion))
                     {
-                        Status = "已安装最新版本";
-                        ActionButtonText = "启动应用";
+                        Status = InstallerText.UpToDate;
+                        ActionButtonText = InstallerText.Launch;
                         _isDownloaded = true;
                     }
                     else
                     {
-                        Status = "有可用更新";
-                        ActionButtonText = "检查更新";
+                        Status = InstallerText.UpdateAvailable;
+                        ActionButtonText = InstallerText.CheckUpdates;
                     }
                 }
                 else
                 {
-                    Status = "准备安装";
-                    ActionButtonText = "安装";
+                    Status = InstallerText.Ready;
+                    ActionButtonText = InstallerText.Install;
                 }
 
                 IsActionButtonEnabled = true;
             }
             catch (Exception ex)
             {
-                Status = $"检查失败: {ex.Message}";
+                Status = string.Format(InstallerText.CheckFailed, ex.Message);
                 IsActionButtonEnabled = true;
             }
         }
@@ -253,8 +261,8 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
             }
             catch (Exception ex)
             {
-                Status = $"安装证书失败: {ex.Message}";
-                ActionButtonText = "信任证书并重试";
+                Status = string.Format(InstallerText.TrustFailed, ex.Message);
+                ActionButtonText = InstallerText.TrustAndRetry;
                 IsActionButtonEnabled = true;
             }
             finally
@@ -270,8 +278,8 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
         {
             try
             {
-                Status = "正在检查更新...";
-                ActionButtonText = "检查中...";
+                Status = InstallerText.CheckingForUpdates;
+                ActionButtonText = InstallerText.CheckingAction;
 
                 var versionInfo = await _apiService.GetVersionAndDownloadUrlAsync();
                 if (versionInfo.HasValue)
@@ -280,13 +288,13 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
 
                     if (VersionHelper.AreVersionsEqual(LocalVersion, LatestVersion))
                     {
-                        Status = "已安装最新版本";
-                        ActionButtonText = "启动应用";
+                        Status = InstallerText.UpToDate;
+                        ActionButtonText = InstallerText.Launch;
                         _isDownloaded = true;
                     }
                     else
                     {
-                        Status = $"发现新版本: {LatestVersion}";
+                        Status = string.Format(InstallerText.VersionFound, LatestVersion);
 
                         await DownloadAndInstallAsync();
                         return;
@@ -294,16 +302,16 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
                 }
                 else
                 {
-                    Status = "检查更新失败";
-                    ActionButtonText = "检查更新";
+                    Status = InstallerText.NoUpdateInfo;
+                    ActionButtonText = InstallerText.CheckUpdates;
                 }
 
                 IsActionButtonEnabled = true;
             }
             catch (Exception ex)
             {
-                Status = $"检查更新失败: {ex.Message}";
-                ActionButtonText = "检查更新";
+                Status = string.Format(InstallerText.UpdateFailed, ex.Message);
+                ActionButtonText = InstallerText.CheckUpdates;
                 IsActionButtonEnabled = true;
             }
         }
@@ -322,16 +330,16 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
             {
                 ShowProgressArea = true;
                 ShowCancelButton = true;
-                ActionButtonText = "安装中...";
-                Status = "正在获取版本信息...";
+                ActionButtonText = InstallerText.InstallingAction;
+                Status = InstallerText.FetchingVersion;
 
                 var versionInfo = await _apiService.GetVersionAndDownloadUrlAsync(cancellationToken);
                 if (!versionInfo.HasValue)
                 {
-                    Status = "获取版本信息失败";
+                    Status = InstallerText.MissingVersion;
                     ShowProgressArea = false;
                     ShowCancelButton = false;
-                    ActionButtonText = _isInstalled ? "检查更新" : "安装";
+                    ActionButtonText = _isInstalled ? InstallerText.CheckUpdates : InstallerText.Install;
                     IsActionButtonEnabled = true;
                     return;
                 }
@@ -342,20 +350,20 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
 
                 if (framework is not null && !await _installationService.HasCompatibleFrameworkAsync(framework.Version))
                 {
-                    Status = "正在下载 Microsoft Visual C++ 框架...";
-                    ProgressTitle = "正在下载框架依赖...";
+                    Status = InstallerText.DownloadingFramework;
+                    ProgressTitle = InstallerText.DownloadingDependency;
                     ProgressValue = 0;
                     ProgressText = "";
                     frameworkPath = _installationService.GetTempFilePath(".appx");
                     if (!await _apiService.DownloadFileAsync(framework.DownloadUrl, frameworkPath, cancellationToken: cancellationToken))
                     {
                         cancellationToken.ThrowIfCancellationRequested();
-                        throw new InvalidOperationException("下载 Microsoft Visual C++ 框架失败。");
+                        throw new InvalidOperationException(InstallerText.FrameworkDownloadFailed);
                     }
                 }
 
-                Status = "正在下载安装包...";
-                ProgressTitle = "正在下载...";
+                Status = InstallerText.DownloadingPackage;
+                ProgressTitle = InstallerText.Downloading;
                 ProgressValue = 0;
                 ProgressText = "0%";
 
@@ -375,34 +383,34 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
                 {
                     if (cancellationToken.IsCancellationRequested)
                     {
-                        Status = "下载已取消";
+                        Status = InstallerText.DownloadCancelled;
                     }
                     else
                     {
-                        Status = "下载失败";
+                        Status = InstallerText.DownloadFailed;
                     }
                     
                     ShowProgressArea = false;
                     ShowCancelButton = false;
-                    ActionButtonText = _isInstalled ? "检查更新" : "安装";
+                    ActionButtonText = _isInstalled ? InstallerText.CheckUpdates : InstallerText.Install;
                     IsActionButtonEnabled = true;
                     return;
                 }
 
                 ProgressValue = 100;
                 ProgressText = "100%";
-                ProgressTitle = "正在安装...";
-                Status = "正在安装...";
+                ProgressTitle = InstallerText.Installing;
+                Status = InstallerText.Installing;
                 ShowCancelButton = false;
 
                 bool installSuccess = await _installationService.InstallPackageAsync(tempFilePath, frameworkPath, framework?.Version);
 
                 if (!installSuccess)
                 {
-                    Status = "安装失败";
+                    Status = InstallerText.InstallFailed;
                     ShowProgressArea = false;
                     ShowCancelButton = false;
-                    ActionButtonText = _isInstalled ? "检查更新" : "安装";
+                    ActionButtonText = _isInstalled ? InstallerText.CheckUpdates : InstallerText.Install;
                     IsActionButtonEnabled = true;
                     return;
                 }
@@ -411,26 +419,26 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
                 _isInstalled = true;
                 LocalVersion = LatestVersion;
 
-                Status = "安装完成";
+                Status = InstallerText.Installed;
                 ShowProgressArea = false;
                 ShowCancelButton = false;
-                ActionButtonText = "启动应用";
+                ActionButtonText = InstallerText.Launch;
                 IsActionButtonEnabled = true;
             }
             catch (OperationCanceledException)
             {
-                Status = "操作已取消";
+                Status = InstallerText.Cancelled;
                 ShowProgressArea = false;
                 ShowCancelButton = false;
-                ActionButtonText = _isInstalled ? "检查更新" : "安装";
+                ActionButtonText = _isInstalled ? InstallerText.CheckUpdates : InstallerText.Install;
                 IsActionButtonEnabled = true;
             }
             catch (Exception ex)
             {
-                Status = $"安装失败: {ex.Message}";
+                Status = string.Format(InstallerText.InstallError, ex.Message);
                 ShowProgressArea = false;
                 ShowCancelButton = false;
-                ActionButtonText = _isInstalled ? "检查更新" : "安装";
+                ActionButtonText = _isInstalled ? InstallerText.CheckUpdates : InstallerText.Install;
                 IsActionButtonEnabled = true;
             }
             finally
@@ -462,28 +470,28 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
         {
             try
             {
-                Status = "正在启动应用程序...";
-                ActionButtonText = "启动中...";
+                Status = InstallerText.Launching;
+                ActionButtonText = InstallerText.LaunchingAction;
                 IsActionButtonEnabled = false;
 
                 bool success = await _installationService.LaunchApplicationAsync();
 
                 if (success)
                 {
-                    Status = "应用程序已启动";
+                    Status = InstallerText.Launched;
                 }
                 else
                 {
-                    Status = "启动应用程序失败";
+                    Status = InstallerText.LaunchFailed;
                 }
 
-                ActionButtonText = "启动应用";
+                ActionButtonText = InstallerText.Launch;
                 IsActionButtonEnabled = true;
             }
             catch (Exception ex)
             {
-                Status = $"启动失败: {ex.Message}";
-                ActionButtonText = "启动应用";
+                Status = string.Format(InstallerText.LaunchError, ex.Message);
+                ActionButtonText = InstallerText.Launch;
                 IsActionButtonEnabled = true;
             }
         }
@@ -496,15 +504,15 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
             if (_downloadCancellationTokenSource != null && !_downloadCancellationTokenSource.IsCancellationRequested)
             {
                 _downloadCancellationTokenSource.Cancel();
-                Status = "正在取消...";
+                Status = InstallerText.Cancelling;
                 IsActionButtonEnabled = false;
             }
             else
             {
-                Status = "操作已取消";
+                Status = InstallerText.Cancelled;
                 ShowProgressArea = false;
                 ShowCancelButton = false;
-                ActionButtonText = _isInstalled ? "检查更新" : "安装";
+                ActionButtonText = _isInstalled ? InstallerText.CheckUpdates : InstallerText.Install;
                 IsActionButtonEnabled = true;
             }
         }
@@ -516,11 +524,11 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
 
             _isUpdating = true;
             IsActionButtonEnabled = false;
-            Status = "自动更新已启动...";
+            Status = InstallerText.AutoUpdate;
             if (!_certificateService.IsCertificateInstalled())
             {
-                Status = "安装需要在此电脑上信任 Dakang233 Root CA";
-                ActionButtonText = "信任证书并安装";
+                Status = InstallerText.TrustPrompt;
+                ActionButtonText = InstallerText.TrustAndInstall;
                 IsActionButtonEnabled = true;
                 _isUpdating = false;
                 return;
@@ -532,23 +540,23 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
 
                 if (_isInstalled && !VersionHelper.AreVersionsEqual(LocalVersion, LatestVersion))
                 {
-                    Status = "发现新版本，开始自动更新...";
+                    Status = InstallerText.AutoUpdating;
                     await DownloadAndInstallAsync();
                 }
                 else if (!_isInstalled)
                 {
-                    Status = "未安装应用，开始自动安装...";
+                    Status = InstallerText.AutoInstalling;
                     await DownloadAndInstallAsync();
                 }
                 else
                 {
-                    Status = "已是最新版本，无需更新";
+                    Status = InstallerText.NoUpdates;
                     IsActionButtonEnabled = true;
                 }
             }
             catch (Exception ex)
             {
-                Status = $"自动更新失败: {ex.Message}";
+                Status = string.Format(InstallerText.AutoUpdateError, ex.Message);
                 IsActionButtonEnabled = true;
             }
             finally

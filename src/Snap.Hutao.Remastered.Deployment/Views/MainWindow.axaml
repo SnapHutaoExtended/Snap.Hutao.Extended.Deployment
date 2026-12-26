@@ -3,12 +3,12 @@
         xmlns:vm="using:Snap.Hutao.Remastered.Deployment.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="325"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="350"
         x:Class="Snap.Hutao.Remastered.Deployment.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="Snap.Hutao.Extended 安装程序"
-        MinWidth="500" MinHeight="325"
-        Width="500" Height="325"
+        Title="{Binding WindowTitle}"
+        MinWidth="560" MinHeight="350"
+        Width="560" Height="350"
         WindowStartupLocation="CenterScreen"
         CanResize="False">
     
@@ -76,7 +76,7 @@
                             Spacing="6">
 
                     <!-- 应用标题 -->
-                    <TextBlock Text="Snap.Hutao.Extended"
+                    <TextBlock Text="{Binding AppName}"
                                FontSize="18"
                                FontWeight="SemiBold"
                                TextWrapping="NoWrap"
@@ -96,7 +96,7 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Column="0" Orientation="Horizontal">
-                            <TextBlock Text="本地版本: " 
+                            <TextBlock Text="{Binding LocalLabel}" Margin="0,0,8,0"
                                        FontWeight="SemiBold"
                                        FontSize="13"/>
                             <TextBlock Text="{Binding LocalVersion}" 
@@ -106,7 +106,7 @@
                         <StackPanel Grid.Column="1" 
                                     Orientation="Horizontal"
                                     Margin="24,0,0,0">
-                            <TextBlock Text="最新版本: " 
+                            <TextBlock Text="{Binding LatestLabel}" Margin="0,0,8,0"
                                        FontWeight="SemiBold"
                                        FontSize="13"/>
                             <TextBlock Text="{Binding LatestVersion}" 
@@ -115,13 +115,14 @@
                     </Grid>
 
                     <!-- 状态行 -->
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="状态: " 
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="{Binding StatusLabel}" Margin="0,0,8,0"
                                    FontWeight="SemiBold"
                                    FontSize="13"/>
-                        <TextBlock Text="{Binding Status}" 
-                                   FontSize="13"/>
-                    </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Status}" TextWrapping="Wrap"
+                                   FontSize="13" MaxLines="3" TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding Status}"/>
+                    </Grid>
                 </StackPanel>
             </Grid>
         </Border>
@@ -185,7 +186,7 @@
                         Padding="12,0"
                         VerticalContentAlignment="Center"
                         HorizontalContentAlignment="Center"/>
-                <Button Content="取消"
+                <Button Content="{Binding CancelLabel}"
                         Command="{Binding CancelCommand}"
                         IsVisible="{Binding ShowCancelButton}"
                         Margin="8,0,0,0"

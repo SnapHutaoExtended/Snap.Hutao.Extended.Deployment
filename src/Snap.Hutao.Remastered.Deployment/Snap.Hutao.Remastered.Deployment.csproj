@@ -2,10 +2,10 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>Snap.Hutao.Extended.Deployment</AssemblyName>
-    <AssemblyTitle>Snap.Hutao.Extended 安装程序</AssemblyTitle>
+    <AssemblyTitle>Snap Hutao Extended Setup</AssemblyTitle>
     <Company>SnapHutaoExtended</Company>
-    <Product>Snap.Hutao.Extended</Product>
-    <Version>1.0.5</Version>
+    <Product>Snap Hutao Extended</Product>
+    <Version>1.0.6</Version>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
     <Nullable>enable</Nullable>
@@ -19,6 +19,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="InstallerText.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedClassName>InstallerText</StronglyTypedClassName>
+      <StronglyTypedNamespace>$(RootNamespace)</StronglyTypedNamespace>
+      <StronglyTypedFileName>$(IntermediateOutputPath)InstallerText.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
     <Folder Include="Models\" />
     <Folder Include="Services\" />
     <AvaloniaResource Include="Assets\**" />

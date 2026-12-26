@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Snap Hutao Extended</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Snap Hutao Extended Setup</value>
+  </data>
+  <data name="LocalLabel" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="LatestLabel" xml:space="preserve">
+    <value>Latest</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Fetching" xml:space="preserve">
+    <value>Fetching…</value>
+  </data>
+  <data name="Preparing" xml:space="preserve">
+    <value>Initializing…</value>
+  </data>
+  <data name="Downloading" xml:space="preserve">
+    <value>Downloading…</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="CheckingInstallation" xml:space="preserve">
+    <value>Checking installation…</value>
+  </data>
+  <data name="InitFailed" xml:space="preserve">
+    <value>Initialization failed. {0}</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>Not installed</value>
+  </data>
+  <data name="TrustPrompt" xml:space="preserve">
+    <value>Setup requires trusting Dakang233 Root CA for all users of this PC.</value>
+  </data>
+  <data name="TrustAndInstall" xml:space="preserve">
+    <value>Trust certificate and install</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>The latest version is installed.</value>
+  </data>
+  <data name="Launch" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>An update is available.</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Ready to install.</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>Check failed. {0}</value>
+  </data>
+  <data name="TrustFailed" xml:space="preserve">
+    <value>Certificate installation failed. {0}</value>
+  </data>
+  <data name="TrustAndRetry" xml:space="preserve">
+    <value>Trust certificate and retry</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="CheckingAction" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="VersionFound" xml:space="preserve">
+    <value>Version {0} is available.</value>
+  </data>
+  <data name="NoUpdateInfo" xml:space="preserve">
+    <value>Could not check for updates.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Update check failed. {0}</value>
+  </data>
+  <data name="InstallingAction" xml:space="preserve">
+    <value>Installing…</value>
+  </data>
+  <data name="FetchingVersion" xml:space="preserve">
+    <value>Retrieving version details…</value>
+  </data>
+  <data name="MissingVersion" xml:space="preserve">
+    <value>Could not retrieve version details.</value>
+  </data>
+  <data name="DownloadingFramework" xml:space="preserve">
+    <value>Downloading Microsoft Visual C++…</value>
+  </data>
+  <data name="DownloadingDependency" xml:space="preserve">
+    <value>Downloading prerequisites…</value>
+  </data>
+  <data name="FrameworkDownloadFailed" xml:space="preserve">
+    <value>Could not download Microsoft Visual C++.</value>
+  </data>
+  <data name="DownloadingPackage" xml:space="preserve">
+    <value>Downloading the app…</value>
+  </data>
+  <data name="DownloadCancelled" xml:space="preserve">
+    <value>Download canceled.</value>
+  </data>
+  <data name="DownloadFailed" xml:space="preserve">
+    <value>Download failed.</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>Installing…</value>
+  </data>
+  <data name="InstallFailed" xml:space="preserve">
+    <value>Installation failed.</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>Installation complete.</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Canceled.</value>
+  </data>
+  <data name="InstallError" xml:space="preserve">
+    <value>Installation failed. {0}</value>
+  </data>
+  <data name="Launching" xml:space="preserve">
+    <value>Launching the app…</value>
+  </data>
+  <data name="LaunchingAction" xml:space="preserve">
+    <value>Launching…</value>
+  </data>
+  <data name="Launched" xml:space="preserve">
+    <value>The app has launched.</value>
+  </data>
+  <data name="LaunchFailed" xml:space="preserve">
+    <value>The app could not launch.</value>
+  </data>
+  <data name="LaunchError" xml:space="preserve">
+    <value>Launch failed. {0}</value>
+  </data>
+  <data name="Cancelling" xml:space="preserve">
+    <value>Canceling…</value>
+  </data>
+  <data name="AutoUpdate" xml:space="preserve">
+    <value>Starting automatic update…</value>
+  </data>
+  <data name="AutoUpdating" xml:space="preserve">
+    <value>New version found. Updating…</value>
+  </data>
+  <data name="AutoInstalling" xml:space="preserve">
+    <value>The app is missing. Installing…</value>
+  </data>
+  <data name="NoUpdates" xml:space="preserve">
+    <value>You're up to date.</value>
+  </data>
+  <data name="AutoUpdateError" xml:space="preserve">
+    <value>Automatic update failed. {0}</value>
+  </data>
+  <data name="TrustMissing" xml:space="preserve">
+    <value>Could not verify the installed Dakang233 Root CA code signing chain.</value>
+  </data>
+  <data name="CertificateMissing" xml:space="preserve">
+    <value>Setup is missing a code signing certificate.</value>
+  </data>
+  <data name="FingerprintMismatch" xml:space="preserve">
+    <value>A certificate fingerprint in Setup does not match.</value>
+  </data>
+  <data name="FrameworkCheckFailed" xml:space="preserve">
+    <value>Could not check Microsoft Visual C++.</value>
+  </data>
+  <data name="IdentityMismatch" xml:space="preserve">
+    <value>The package identity or publisher does not match.</value>
+  </data>
+  <data name="FrameworkMismatch" xml:space="preserve">
+    <value>The Microsoft Visual C++ package identity or version does not match.</value>
+  </data>
+  <data name="ManifestMissing" xml:space="preserve">
+    <value>The package is missing AppxManifest.xml.</value>
+  </data>
+</root>

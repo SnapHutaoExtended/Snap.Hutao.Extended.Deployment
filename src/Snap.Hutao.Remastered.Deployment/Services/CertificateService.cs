@@ -29,20 +29,20 @@ namespace Snap.Hutao.Remastered.Deployment.Services
             AddIfMissing(root, StoreName.Root, RootSha256);
             if (!IsCertificateInstalled())
             {
-                throw new CryptographicException("无法确认 Dakang233 Root CA 代码签名链已安装。");
+                throw new CryptographicException(InstallerText.TrustMissing);
             }
         }
 
         private static X509Certificate2 LoadCertificate(string name, string fingerprint)
         {
             using Stream resource = typeof(CertificateService).Assembly.GetManifestResourceStream(name)
-                ?? throw new InvalidOperationException("安装器缺少代码签名证书。");
+                ?? throw new InvalidOperationException(InstallerText.CertificateMissing);
             using MemoryStream buffer = new();
             resource.CopyTo(buffer);
             byte[] encoded = buffer.ToArray();
             if (!string.Equals(Convert.ToHexString(SHA256.HashData(encoded)), fingerprint, StringComparison.Ordinal))
             {
-                throw new CryptographicException("安装器中的证书指纹校验失败。");
+                throw new CryptographicException(InstallerText.FingerprintMismatch);
             }
 
             return X509CertificateLoader.LoadCertificate(encoded);
