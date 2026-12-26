@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="325"
         x:Class="Snap.Hutao.Remastered.Deployment.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="Snap.Furina 安装程序"
+        Title="Snap.Hutao.Extended 安装程序"
         MinWidth="500" MinHeight="325"
         Width="500" Height="325"
         WindowStartupLocation="CenterScreen"
@@ -76,14 +76,14 @@
                             Spacing="6">
 
                     <!-- 应用标题 -->
-                    <TextBlock Text="Snap.Furina 安装程序"
+                    <TextBlock Text="Snap.Hutao.Extended"
                                FontSize="18"
                                FontWeight="SemiBold"
                                TextWrapping="NoWrap"
                                TextTrimming="CharacterEllipsis"/>
 
                     <!-- 发布者信息 -->
-                    <TextBlock Text="发布者 FurinaChronicle"
+                    <TextBlock Text="SnapHutaoExtended · hutao.dakang233.com"
                                Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
                                FontSize="12"/>
 

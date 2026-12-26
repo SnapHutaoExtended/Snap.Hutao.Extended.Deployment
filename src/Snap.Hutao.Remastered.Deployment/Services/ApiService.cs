@@ -15,7 +15,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
     public class ApiService
     {
         private readonly HttpClient _httpClient;
-        private static readonly Uri Descriptor = new("https://hutao.dakang233.com/_assets/Snap.Furina.Client.appinstaller");
+        private static readonly Uri Descriptor = new("https://hutao.dakang233.com/_assets/Snap.Hutao.Extended.appinstaller");
 
         /// <summary>
         /// 构造函数
@@ -23,7 +23,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
         public ApiService()
         {
             _httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
-            _httpClient.DefaultRequestHeaders.Add("User-Agent", "Snap.Furina.Deployment");
+            _httpClient.DefaultRequestHeaders.Add("User-Agent", "Snap.Hutao.Extended.Deployment");
         }
 
         /// <summary>

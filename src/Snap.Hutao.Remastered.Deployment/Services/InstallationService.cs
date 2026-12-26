@@ -14,8 +14,9 @@ namespace Snap.Hutao.Remastered.Deployment.Services
     /// </summary>
     public class InstallationService
     {
-        internal const string PackageName = "Snap.Furina.Client";
-        internal const string Publisher = "CN=Dakang233, OU=FurinaChronicle Windows, O=Dakang233";
+        internal const string PackageName = "Snap.Hutao.Extended";
+        internal const string Publisher = "CN=SnapHutaoExtended, OU=SnapHutaoExtended Windows, O=Dakang233";
+        private const string InstalledPackageQuery = $"Get-AppxPackage -Name '{PackageName}' | Where-Object {{ $_.Publisher -ceq '{Publisher}' -and $_.Architecture -eq 'X64' }}";
         internal const string FrameworkName = "Microsoft.VCLibs.140.00.UWPDesktop";
         internal const string FrameworkPublisher = "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US";
         internal static readonly Version MinimumFrameworkVersion = new(14, 0, 33728, 0);
@@ -29,7 +30,7 @@ namespace Snap.Hutao.Remastered.Deployment.Services
             try
             {
                 // 使用PowerShell命令检查已安装的包
-                string command = $"Get-AppxPackage -Name '{PackageName}' | Select-Object -ExpandProperty Version";
+                string command = $"{InstalledPackageQuery} | Select-Object -ExpandProperty Version";
                 
                 var processStartInfo = new ProcessStartInfo
                 {
@@ -246,18 +247,18 @@ namespace Snap.Hutao.Remastered.Deployment.Services
             try
             {
                 // 使用PowerShell命令获取包家族名并启动应用
-                string command = @"
-$ProgressPreference = 'SilentlyContinue'
-$ErrorActionPreference = 'Stop'
-$package = Get-AppxPackage -Name 'Snap.Furina.Client'
-if ($package) {
-    $familyName = $package.PackageFamilyName
-    Start-Process ""shell:appsFolder\$familyName!App""
-    return $true
-} else {
-    return $false
-}";
-                
+                string command = $$"""
+                    $ProgressPreference = 'SilentlyContinue'
+                    $ErrorActionPreference = 'Stop'
+                    $package = {{InstalledPackageQuery}}
+                    if ($package) {
+                        $familyName = $package.PackageFamilyName
+                        Start-Process "shell:appsFolder\$familyName!App"
+                        return $true
+                    }
+                    return $false
+                    """;
+
                 var processStartInfo = new ProcessStartInfo
                 {
                     FileName = "powershell.exe",

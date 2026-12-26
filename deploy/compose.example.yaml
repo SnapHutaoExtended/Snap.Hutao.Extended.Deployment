@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
   cloud:
-    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:local}
+    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.3-docs.1}
     pull_policy: never
     build:
       context: ./build/cloud
@@ -68,7 +68,7 @@ services:
     restart: unless-stopped
 
   api:
-    image: ${HUTAO_API_IMAGE:-hutao-api:local}
+    image: ${HUTAO_API_IMAGE:-hutao-api:2.1.1}
     pull_policy: never
     build:
       context: ./build/api

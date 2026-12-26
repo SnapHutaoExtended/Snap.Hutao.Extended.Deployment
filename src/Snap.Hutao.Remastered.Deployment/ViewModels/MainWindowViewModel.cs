@@ -44,8 +44,8 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
         }
 
         public string DeploymentVersionText { get; } = Assembly.GetEntryAssembly()?.GetName().Version is Version version
-            ? $"Snap.Furina.Deployment {version.ToString(3)}"
-            : "Snap.Furina.Deployment";
+            ? $"Snap.Hutao.Extended.Deployment {version.ToString(3)}"
+            : "Snap.Hutao.Extended.Deployment";
 
         /// <summary>
         /// 本地版本
