@@ -196,11 +196,15 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
                 else
                 {
                     LatestVersion = InstallerText.Unavailable;
+                    Status = InstallerText.NoUpdateInfo;
+                    ActionButtonText = _isInstalled ? InstallerText.CheckUpdates : InstallerText.Install;
+                    IsActionButtonEnabled = true;
+                    return;
                 }
 
                 if (_isInstalled)
                 {
-                    if (VersionHelper.AreVersionsEqual(LocalVersion, LatestVersion))
+                    if (!VersionHelper.IsVersionLess(LocalVersion, LatestVersion))
                     {
                         Status = InstallerText.UpToDate;
                         ActionButtonText = InstallerText.Launch;
@@ -286,7 +290,7 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
                 {
                     LatestVersion = versionInfo.Value.Version;
 
-                    if (VersionHelper.AreVersionsEqual(LocalVersion, LatestVersion))
+                    if (!VersionHelper.IsVersionLess(LocalVersion, LatestVersion))
                     {
                         Status = InstallerText.UpToDate;
                         ActionButtonText = InstallerText.Launch;
@@ -345,6 +349,18 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
                 }
 
                 LatestVersion = versionInfo.Value.Version;
+                // The descriptor can change between checking and downloading.
+                if (_isInstalled && !VersionHelper.IsVersionLess(LocalVersion, LatestVersion))
+                {
+                    Status = InstallerText.UpToDate;
+                    ActionButtonText = InstallerText.Launch;
+                    _isDownloaded = true;
+                    ShowProgressArea = false;
+                    ShowCancelButton = false;
+                    IsActionButtonEnabled = true;
+                    return;
+                }
+
                 string downloadUrl = versionInfo.Value.DownloadUrl;
                 FrameworkPackage? framework = versionInfo.Value.Framework;
 
@@ -537,8 +553,12 @@ namespace Snap.Hutao.Remastered.Deployment.ViewModels
             try
             {
                 await CheckInstallationStatusAsync();
+                if (!Version.TryParse(LatestVersion, out _))
+                {
+                    return;
+                }
 
-                if (_isInstalled && !VersionHelper.AreVersionsEqual(LocalVersion, LatestVersion))
+                if (_isInstalled && VersionHelper.IsVersionLess(LocalVersion, LatestVersion))
                 {
                     Status = InstallerText.AutoUpdating;
                     await DownloadAndInstallAsync();

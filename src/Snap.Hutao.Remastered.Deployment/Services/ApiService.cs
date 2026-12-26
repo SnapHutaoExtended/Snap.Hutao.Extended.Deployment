@@ -23,7 +23,11 @@ namespace Snap.Hutao.Remastered.Deployment.Services
         /// </summary>
         public ApiService()
         {
-            _httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
+            HttpMessageHandler transport = new HttpClientHandler { AllowAutoRedirect = false };
+#if DEBUG
+            transport = new DevelopmentAssetHandler { InnerHandler = transport };
+#endif
+            _httpClient = new HttpClient(transport);
             _httpClient.DefaultRequestHeaders.Add("User-Agent", "Snap.Hutao.Extended.Deployment");
         }
 

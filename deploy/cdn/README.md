@@ -19,3 +19,15 @@ python deploy/cdn/prepare-feeds.py --release ./release --output ./public-feeds
 将 `wrangler.example.toml` 复制为本地的 `wrangler.toml`。替换域名、区域、Worker 名称和 R2 桶名，并同步修改 `legacy.mjs` 及测试中的示例域名。只绑定所需的公开路径。Cloudflare 凭据由本地工具或部署环境管理。
 
 在 `deploy/cdn` 目录运行 `python -B -m unittest discover` 和 `node --test legacy.test.mjs`。
+
+## 开发时使用本地资源
+
+Debug 构建允许通过本地只读镜像加载已校验的公开资源。Release 构建不包含镜像处理器。请为镜像准备独立目录，用 `catalog.json` 记录相对路径与 SHA-256 的映射。
+
+从仓库根目录启动本机镜像，保持窗口开启，再启动 Debug 客户端或安装器。
+
+```powershell
+python -B deploy/cdn/dev_assets.py --root ./public-assets --bind 127.0.0.1 --port 8080 --configure-client
+```
+
+也可以在启动应用的进程中设置 `HUTAO_DEV_ASSET_ORIGIN` 为 `http://127.0.0.1:8080`。在可信局域网中使用时，请按实际情况填写私有 IPv4 地址。服务仅提供清单中允许的公开资源，缺失或校验失败的文件不会回退到公网。结束调试时关闭镜像，清除临时环境变量，再重新启动应用。

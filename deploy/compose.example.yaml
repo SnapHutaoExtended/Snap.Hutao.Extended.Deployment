@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
   cloud:
-    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.7}
+    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.8}
     pull_policy: never
     build:
       context: ./build/cloud

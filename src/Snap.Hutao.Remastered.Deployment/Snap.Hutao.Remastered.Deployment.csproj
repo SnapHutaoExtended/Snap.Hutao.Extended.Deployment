@@ -18,6 +18,10 @@
     <ApplicationIcon>Assets\Logo.ico</ApplicationIcon>
   </PropertyGroup>
 
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="Services\DevelopmentAssetHandler.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Update="InstallerText.resx">
       <StronglyTypedLanguage>C#</StronglyTypedLanguage>
