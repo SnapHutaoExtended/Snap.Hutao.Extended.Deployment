@@ -1,0 +1,94 @@
+# Example only. Configure local environment files before starting the services.
+name: hutao-example
+services:
+  mysql:
+    image: mysql:8.4
+    pull_policy: never
+    env_file:
+      - path: ./config/mysql.env
+        format: raw
+    environment:
+      MYSQL_DATABASE: hutao_example
+      MYSQL_USER: hutao_example_app
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+      - ./init-database.sql:/docker-entrypoint-initdb.d/10-metadata.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    pull_policy: never
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  cloud:
+    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:local}
+    pull_policy: never
+    build:
+      context: ./build/cloud
+      dockerfile: Dockerfile
+    env_file:
+      - path: ./config/cloud.env
+        format: raw
+      - path: ./config/smtp.env
+        format: raw
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      App__PublicOrigin: https://hutao.example.org
+      App__JwtIssuer: hutao.example.org
+      App__RedisAddress: redis:6379
+      App__WebPortal__DataProtectionKeyPath: /data/web-keys
+      App__GachaWebExport__Enabled: "true"
+      App__MetadataSnapshotDirectory: /app/assets/metadata
+      App__WebPortal__TrustedProxies__0: "${HUTAO_TRUSTED_PROXY:-127.0.0.1}"
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data/web-keys:/data/web-keys
+      - ./assets:/app/assets:ro
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api:
+    image: ${HUTAO_API_IMAGE:-hutao-api:local}
+    pull_policy: never
+    build:
+      context: ./build/api
+      dockerfile: Dockerfile
+    env_file:
+      - path: ./config/api.env
+        format: raw
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      App__JwtIssuer: hutao.example.org
+      App__AssetPath: /app/assets
+      App__MetadataGitDirectory: /app/metadata.git
+      App__ForwardedProxyAddress: "${HUTAO_TRUSTED_PROXY:-127.0.0.1}"
+      TZ: Asia/Shanghai
+    volumes:
+      - ./assets:/app/assets:ro
+      - ./metadata.git:/app/metadata.git:ro
+    ports:
+      - "127.0.0.1:18081:8080"
+    depends_on:
+      cloud:
+        condition: service_started
+    restart: unless-stopped

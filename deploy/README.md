@@ -1,0 +1,40 @@
+# 服务部署示例
+
+这些文件演示如何在同一台开发机上连接反向代理、业务服务和 API。安装 Windows 客户端不需要运行这些服务。示例不包含服务端发行包、私钥、数据库或邮件凭据。
+
+## 检查配置
+
+在 `deploy` 目录中打开 PowerShell。以下命令只复制缺少的模板，保留已存在的本地配置。模板里的密钥均留空，可以在未填写凭据时验证 Compose 文件结构。检查过程不会启动容器。
+
+```powershell
+if (-not (Test-Path -LiteralPath ./config)) {
+    New-Item -ItemType Directory -Path ./config | Out-Null
+}
+Get-ChildItem -LiteralPath ./examples -Filter '*.env.example' | ForEach-Object {
+    $target = Join-Path ./config $_.BaseName
+    if (-not (Test-Path -LiteralPath $target)) {
+        Copy-Item -LiteralPath $_.FullName -Destination $target
+    }
+}
+docker compose -f compose.example.yaml config --quiet
+```
+
+实际部署前请按服务端版本补齐配置。示例中的连接字符串、认证密钥和邮件密码均为空。请确保两个服务的 JWT 配置相匹配。
+
+实际部署时，把 `compose.example.yaml` 和 `hutao.nginx.example.conf` 复制为本地的 `compose.yaml` 和 `hutao.nginx.conf`。示例域名使用 `example.org`。请将域名、TLS 证书、服务镜像和信任的代理地址替换为自己部署所用的值。
+
+| 组件 | 本机示例 | 配置方式 |
+| --- | --- | --- |
+| 业务服务 | `127.0.0.1:18080` | `config/cloud.env` |
+| API | `127.0.0.1:18081` | `config/api.env` |
+| MySQL | 仅容器网络 | `config/mysql.env` |
+| Redis | 仅容器网络 | 由 Compose 创建 |
+| SMTP | 使用自己的服务商 | `config/smtp.env` |
+
+## 准备本地环境
+
+1. 准备与项目版本一致的服务端发布目录。将业务服务放在 `build/cloud/publish/`，API 放在 `build/api/publish/`。将对应的 Dockerfile 复制到各自的构建目录并命名为 `Dockerfile`。如果缺少某个镜像的构建文件，请提供预构建镜像。
+2. 为 MySQL 设置独立的 `MYSQL_ROOT_PASSWORD` 和 `MYSQL_PASSWORD`。在服务端配置中填写匹配的连接信息、签名密钥和发信设置。示例数据库和应用用户只用于新环境。在已有环境中更换 Compose 项目名、数据路径或数据库账号之前请备份数据。
+3. 根据 Compose 中的只读挂载准备资源，给需要持久化的目录授予对应容器用户的权限。镜像策略为 `never`，需要提前准备基础服务镜像，并构建或导入应用镜像。可以通过 `HUTAO_CLOUD_IMAGE` 和 `HUTAO_API_IMAGE` 覆盖示例标签。
+4. 示例 Nginx 配置应包含在 `http` 块中。提供自己的 TLS 证书链和私钥。后端只绑定本机回环地址。将 `HUTAO_TRUSTED_PROXY` 设置为后端实际看到的反向代理地址，避免信任任意客户端传入的转发头。
+5. 通过 `docker compose config --quiet` 和 `nginx -t` 验证本地配置，再启动服务。本地配置、密钥、构建目录和卷数据都不要提交到 Git。
