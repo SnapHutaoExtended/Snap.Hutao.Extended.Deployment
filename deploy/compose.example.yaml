@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
   cloud:
-    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.6}
+    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.7}
     pull_policy: never
     build:
       context: ./build/cloud
@@ -68,7 +68,7 @@ services:
     restart: unless-stopped
 
   api:
-    image: ${HUTAO_API_IMAGE:-hutao-api:2.1.5}
+    image: ${HUTAO_API_IMAGE:-hutao-api:2.1.7-yae.2}
     pull_policy: never
     build:
       context: ./build/api
@@ -80,8 +80,11 @@ services:
       ASPNETCORE_URLS: http://+:8080
       App__JwtIssuer: hutao.example.org
       App__StaticOrigin: https://static-hutao.example.org
+      App__YaeMetadataPath: /var/lib/hutao/yae/metadata.pb
       App__ForwardedProxyAddress: "${HUTAO_TRUSTED_PROXY:-127.0.0.1}"
       TZ: Asia/Shanghai
+    volumes:
+      - ./data/yae:/var/lib/hutao/yae:ro
     ports:
       - "127.0.0.1:18081:8080"
     depends_on:

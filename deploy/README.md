@@ -40,3 +40,7 @@ docker compose -f compose.example.yaml config --quiet
 5. 通过 `docker compose config --quiet` 和 `nginx -t` 验证本地配置，再启动服务。本地配置、密钥、构建目录和卷数据都不要提交到 Git。
 
 [静态资源与下载清单](cdn/README.md)包含 CDN 路由与发布工具的用法。
+
+## 元数据
+
+业务服务需要挂载元数据快照。为 API 提供只读的 `data/yae/metadata.pb`，文件应与目标游戏版本和服务端读取格式一致。替换前请保留自己的备份。
