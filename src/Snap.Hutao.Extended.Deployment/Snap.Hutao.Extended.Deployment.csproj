@@ -6,7 +6,7 @@
     <AssemblyTitle>Snap Hutao Extended Setup</AssemblyTitle>
     <Company>SnapHutaoExtended</Company>
     <Product>Snap Hutao Extended</Product>
-    <Version>1.0.7</Version>
+    <Version>1.0.8</Version>
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
     <Nullable>enable</Nullable>
