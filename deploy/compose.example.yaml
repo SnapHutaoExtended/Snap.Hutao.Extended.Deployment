@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
 
   cloud:
-    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:2.1.8}
+    image: ${HUTAO_CLOUD_IMAGE:-hutao-cloud:mail}
     pull_policy: never
     build:
       context: ./build/cloud
@@ -45,6 +45,9 @@ services:
         format: raw
       - path: ./config/smtp.env
         format: raw
+      - path: ./config/resend.env
+        format: raw
+        required: false
     environment:
       ASPNETCORE_URLS: http://+:8080
       App__PublicOrigin: https://hutao.example.org
@@ -68,7 +71,7 @@ services:
     restart: unless-stopped
 
   api:
-    image: ${HUTAO_API_IMAGE:-hutao-api:2.1.7-yae.2}
+    image: ${HUTAO_API_IMAGE:-hutao-api:local}
     pull_policy: never
     build:
       context: ./build/api

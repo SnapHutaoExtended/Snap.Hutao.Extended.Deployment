@@ -44,3 +44,7 @@ docker compose -f compose.example.yaml config --quiet
 ## 元数据
 
 业务服务需要挂载元数据快照。为 API 提供只读的 `data/yae/metadata.pb`，文件应与目标游戏版本和服务端读取格式一致。替换前请保留自己的备份。
+
+## 邮件
+
+默认通过 `config/smtp.env` 配置 SMTP。使用 Resend 时，在 `config/resend.env` 中填写自己的发件地址、名称和 API 密钥，然后启用 `App__Resend__Enabled`。仅在本机配置中保存密钥。
