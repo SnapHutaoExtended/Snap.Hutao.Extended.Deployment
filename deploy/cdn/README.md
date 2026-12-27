@@ -10,7 +10,7 @@
 python deploy/cdn/prepare-feeds.py --release ./release --output ./public-feeds
 ```
 
-若要生成首次下载的资源大小清单，同时提供 `--guide` 和 `--archives`。前者指向客户端的 `StaticResource.cs`，后者指向按类别存放 ZIP 的目录。可用 `--legacy` 指定旧版签名文件所在目录。不同包身份的更新清单必须分开。
+若要生成首次下载的资源大小清单，同时提供 `--guide` 和 `--archives`。前者指向对应客户端版本的 [StaticResource.cs](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended/blob/main/src/Snap.Hutao.Extended/Snap.Hutao.Extended/ViewModel/Guide/StaticResource.cs)，后者指向按类别存放 ZIP 的目录。可用 `--legacy` 指定旧版签名文件所在目录。不同包身份的更新清单必须分开。
 
 先上传带版本号的文件，核验下载结果后再更新清单。仅发布可公开分发的内容。不要将工作目录、用户数据库、配置文件或日志上传到静态站点。
 

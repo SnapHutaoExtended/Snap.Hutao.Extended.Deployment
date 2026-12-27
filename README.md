@@ -2,7 +2,9 @@
 
 胡桃非官方延续版（Snap Hutao Unofficial Extended，简称 HutaoUE）的 Windows 安装器与服务部署示例，维护于 [SnapHutaoExtended](https://github.com/SnapHutaoExtended)。安装器以 Snap.Hutao.Remastered.Deployment 的 dcb5ed97f5269396c5f6a7ede330d8a073875ade 为源码基线。
 
-[下载安装器](https://docs.hutao.dakang233.com/zh/download) · [证书与安装说明](https://docs.hutao.dakang233.com/zh/quick-start) · [客户端源码](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended) · [问题反馈](https://docs.hutao.dakang233.com/zh/statements/bug-report)
+[下载安装器](https://docs.hutao.dakang233.com/zh/download) · [GitHub 备用下载](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Static/releases/latest) · [证书与安装说明](https://docs.hutao.dakang233.com/zh/quick-start) · [问题反馈](https://docs.hutao.dakang233.com/zh/statements/bug-report)
+
+[源码与仓库](https://docs.hutao.dakang233.com/zh/development/repositories) · [Windows 客户端](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended) · [公共 API](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.API) · [通行证与云服务](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) · [文档源码](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Docs)
 
 首次安装需要管理员权限。请先核验并确认信任 Dakang233 Root CA。安装器会向本机证书存储安装公开的根证书和代码签名中间证书，信任范围覆盖本机所有用户。
 

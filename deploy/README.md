@@ -2,6 +2,8 @@
 
 这些文件演示如何在同一台开发机上连接反向代理、业务服务和 API。安装 Windows 客户端不需要运行这些服务。示例不包含服务端发行包、私钥、数据库或邮件凭据。
 
+从 [Snap.Hutao.Extended.Server](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server) 获取通行证与云服务源码，从 [Snap.Hutao.Extended.API](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.API) 获取公共 API 源码。两个服务分别构建和配置，所需参数请对照各自仓库中的 `.env.example`。
+
 ## 检查配置
 
 在 `deploy` 目录中打开 PowerShell。以下命令只复制缺少的模板，保留已存在的本地配置。模板里的密钥均留空，可以在未填写凭据时验证 Compose 文件结构。检查过程不会启动容器。
@@ -33,7 +35,7 @@ docker compose -f compose.example.yaml config --quiet
 
 ## 准备本地环境
 
-1. 准备与项目版本一致的服务端发布目录。将业务服务放在 `build/cloud/publish/`，API 放在 `build/api/publish/`。将对应的 Dockerfile 复制到各自的构建目录并命名为 `Dockerfile`。如果缺少某个镜像的构建文件，请提供预构建镜像。
+1. 准备与项目版本一致的服务端发布目录。将业务服务放在 `build/cloud/publish/`，API 放在 `build/api/publish/`。将 [Cloud.Dockerfile](Cloud.Dockerfile) 复制为 `build/cloud/Dockerfile`，将 [Api.Dockerfile](Api.Dockerfile) 复制为 `build/api/Dockerfile`。也可以使用预构建镜像。
 2. 为 MySQL 设置独立的 `MYSQL_ROOT_PASSWORD` 和 `MYSQL_PASSWORD`。在服务端配置中填写匹配的连接信息、签名密钥和发信设置。示例数据库和应用用户只用于新环境。在已有环境中更换 Compose 项目名、数据路径或数据库账号之前请备份数据。
 3. 根据 Compose 中的只读挂载准备资源，给需要持久化的目录授予对应容器用户的权限。镜像策略为 `never`，需要提前准备基础服务镜像，并构建或导入应用镜像。可以通过 `HUTAO_CLOUD_IMAGE` 和 `HUTAO_API_IMAGE` 覆盖示例标签。
 4. 示例 Nginx 配置应包含在 `http` 块中。提供自己的 TLS 证书链和私钥。后端只绑定本机回环地址。将 `HUTAO_TRUSTED_PROXY` 设置为后端实际看到的反向代理地址，避免信任任意客户端传入的转发头。
@@ -43,7 +45,7 @@ docker compose -f compose.example.yaml config --quiet
 
 ## 元数据
 
-业务服务需要挂载元数据快照。为 API 提供只读的 `data/yae/metadata.pb`，文件应与目标游戏版本和服务端读取格式一致。替换前请保留自己的备份。
+业务服务需要挂载 [Snap.Metadata](https://github.com/SnapHutaoExtended/Snap.Metadata) 中的游戏元数据快照，目录结构和校验要求见[服务端元数据说明](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.Server#server-metadata-snapshots)。另需为 API 提供只读的 `data/yae/metadata.pb`，文件应与目标游戏版本和服务端读取格式一致。替换前请保留自己的备份。
 
 ## 邮件
 
