@@ -84,10 +84,12 @@ services:
       App__JwtIssuer: hutao.example.org
       App__StaticOrigin: https://static-hutao.example.org
       App__YaeMetadataPath: /var/lib/hutao/yae/metadata.pb
+      App__WallpaperDirectory: "${HUTAO_WALLPAPER_DIRECTORY:-}"
       App__ForwardedProxyAddress: "${HUTAO_TRUSTED_PROXY:-127.0.0.1}"
       TZ: Asia/Shanghai
     volumes:
       - ./data/yae:/var/lib/hutao/yae:ro
+      - ./data/wallpapers:/var/lib/hutao/wallpapers:ro
     ports:
       - "127.0.0.1:18081:8080"
     depends_on:

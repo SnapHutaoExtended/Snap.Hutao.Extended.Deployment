@@ -52,3 +52,7 @@ docker compose -f compose.example.yaml config --quiet
 默认通过 `config/smtp.env` 配置 SMTP。使用 Resend 时，在 `config/resend.env` 中填写自己的发件地址、名称和 API 密钥，然后启用 `App__Resend__Enabled`。仅在本机配置中保存密钥。
 
 默认由容器直连邮件服务。如果部署环境要求出站代理，可将 `App__Resend__ProxyAddress` 设置为自己的代理地址。切换发信方式后，先验证容器配置，再用测试邮箱检查投递结果。
+
+## 壁纸
+
+默认由 API 直连官方站点。需要在 Windows 宿主机更新目录时，请参照 [API 壁纸目录部署说明](https://github.com/SnapHutaoExtended/Snap.Hutao.Extended.API/tree/main/deployment#壁纸目录)，把三份 JSON 写到 `data/wallpapers`，并为 Compose 设置 `HUTAO_WALLPAPER_DIRECTORY=/var/lib/hutao/wallpapers`。容器只读访问目录，图片仍从官方 CDN 获取。
