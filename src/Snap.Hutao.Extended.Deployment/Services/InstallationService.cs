@@ -7,7 +7,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace Snap.Hutao.Remastered.Deployment.Services
+namespace Snap.Hutao.Extended.Deployment.Services
 {
     /// <summary>
     /// 安装服务类

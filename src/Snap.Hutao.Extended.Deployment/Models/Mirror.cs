@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Snap.Hutao.Remastered.Deployment.Models
+namespace Snap.Hutao.Extended.Deployment.Models
 {
     /// <summary>
     /// 镜像信息实体类

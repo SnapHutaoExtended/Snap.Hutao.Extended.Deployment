@@ -3,7 +3,7 @@ using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 
-namespace Snap.Hutao.Remastered.Deployment
+namespace Snap.Hutao.Extended.Deployment
 {
     internal sealed class Program
     {

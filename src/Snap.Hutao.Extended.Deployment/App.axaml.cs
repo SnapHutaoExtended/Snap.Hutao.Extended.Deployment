@@ -3,12 +3,12 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
-using Snap.Hutao.Remastered.Deployment.ViewModels;
-using Snap.Hutao.Remastered.Deployment.Views;
+using Snap.Hutao.Extended.Deployment.ViewModels;
+using Snap.Hutao.Extended.Deployment.Views;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Snap.Hutao.Remastered.Deployment
+namespace Snap.Hutao.Extended.Deployment
 {
     public partial class App : Application
     {

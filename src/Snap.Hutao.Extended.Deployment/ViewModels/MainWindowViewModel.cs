@@ -1,14 +1,14 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Snap.Hutao.Remastered.Deployment.Models;
-using Snap.Hutao.Remastered.Deployment.Services;
+using Snap.Hutao.Extended.Deployment.Models;
+using Snap.Hutao.Extended.Deployment.Services;
 using System;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
-namespace Snap.Hutao.Remastered.Deployment.ViewModels
+namespace Snap.Hutao.Extended.Deployment.ViewModels
 {
     public partial class MainWindowViewModel : ViewModelBase
     {

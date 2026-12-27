@@ -3,7 +3,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-namespace Snap.Hutao.Remastered.Deployment.Services
+namespace Snap.Hutao.Extended.Deployment.Services
 {
     public sealed class CertificateService
     {

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using System.Text.Json;
 
-namespace Snap.Hutao.Remastered.Deployment.Models
+namespace Snap.Hutao.Extended.Deployment.Models
 {
     /// <summary>
     /// JSON序列化上下文，用于AOT编译

@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace Snap.Hutao.Remastered.Deployment.Views
+namespace Snap.Hutao.Extended.Deployment.Views
 {
     public partial class MainWindow : Window
     {

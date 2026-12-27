@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace Snap.Hutao.Remastered.Deployment.Models
+namespace Snap.Hutao.Extended.Deployment.Models
 {
     /// <summary>
     /// 版本数据实体类

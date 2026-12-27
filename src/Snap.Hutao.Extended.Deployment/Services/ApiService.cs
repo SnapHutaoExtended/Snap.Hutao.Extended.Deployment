@@ -6,9 +6,9 @@ using System.Xml.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Snap.Hutao.Extended.Net;
-using Snap.Hutao.Remastered.Deployment.Models;
+using Snap.Hutao.Extended.Deployment.Models;
 
-namespace Snap.Hutao.Remastered.Deployment.Services
+namespace Snap.Hutao.Extended.Deployment.Services
 {
     /// <summary>
     /// API服务类

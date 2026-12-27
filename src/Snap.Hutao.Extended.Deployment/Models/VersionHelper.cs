@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Snap.Hutao.Remastered.Deployment.Models
+namespace Snap.Hutao.Extended.Deployment.Models
 {
     /// <summary>
     /// 版本辅助工具类

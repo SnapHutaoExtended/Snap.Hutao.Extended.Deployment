@@ -4,4 +4,4 @@ COPY publish/ ./
 ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
 USER $APP_UID
-ENTRYPOINT ["dotnet", "Snap.Hutao.API.dll"]
+ENTRYPOINT ["dotnet", "Snap.Hutao.Extended.API.dll"]
